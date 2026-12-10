@@ -9,6 +9,9 @@
 </head>
 <body>
     <div class="container">
+        <div class="profile-badge" id="profile-badge" style="text-align:left; margin-bottom:1rem;">
+            <a href="auth.html" id="profile-link" style="display:inline-block;color:#fff;text-decoration:none;font-weight:600;padding:0.45rem 0.9rem;border-radius:999px;background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.35);">Войти</a>
+        </div>
         <!-- Главная карточка -->
         <header class="glass-panel main-card">
             <div class="icon">🌸</div>
@@ -91,6 +94,10 @@
     </div>
 
     <!-- Подключаем внешний файл скриптов -->
+    <script src="https://www.gstatic.com/firebasejs/11.0.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.0.2/firebase-auth-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/profile.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

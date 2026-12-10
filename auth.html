@@ -11,6 +11,7 @@
         <nav class="topbar">
             <a href="index.html">← На главную</a>
             <span>
+                <a href="register.html">Регистрация</a> ·
                 <a href="supabase.html">Supabase версия</a> ·
                 <a href="firebase.html">Firebase версия</a>
             </span>
@@ -18,22 +19,23 @@
 
         <h1>Вход в систему</h1>
         <p class="subtitle">
-            Авторизация через Firebase Auth (Google и GitHub).
-            После входа отображается имя пользователя и его роль;
-            есть кнопка «Выйти».
+            Вход и регистрация выполняются через Google или GitHub.
+            Если аккаунта ещё нет, он создаётся автоматически при первом входе.
+            После входа отображается имя пользователя, роль и кнопка «Выйти».
         </p>
 
         <div class="notice" id="configNotice" hidden></div>
 
         <!-- Форма входа (показывается, когда пользователь не залогинен) -->
         <section class="card" id="auth-form">
-            <h2>Войти через</h2>
+            <h2>Войти или зарегистрироваться</h2>
+            <p class="subtitle" style="margin-top: 0.25rem;">Нет аккаунта? Он будет создан при первом входе.</p>
             <div class="row" style="margin-top: 1rem;">
                 <button type="button" id="btn-login-google" style="flex: 1;">
-                    Войти через Google
+                    Продолжить с Google
                 </button>
                 <button type="button" id="btn-login-github" style="flex: 1;">
-                    Войти через GitHub
+                    Продолжить с GitHub
                 </button>
             </div>
             <p class="status" id="auth-status">Готово к работе</p>
