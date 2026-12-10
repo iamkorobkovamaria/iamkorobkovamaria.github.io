@@ -14,7 +14,18 @@
         auth.onAuthStateChanged(function (user) {
             render(user, auth);
             renderBottom(user, auth);
+            bindLogoutActions(user, auth);
         });
+    }
+
+    function bindLogoutActions(user, auth) {
+        var actions = document.querySelectorAll('.logout-action');
+        for (var i = 0; i < actions.length; i++) {
+            actions[i].style.display = user ? '' : 'none';
+            actions[i].onclick = function () {
+                auth.signOut();
+            };
+        }
     }
 
     function render(user, auth) {
