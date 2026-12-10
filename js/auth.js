@@ -75,8 +75,41 @@
         });
     }
 
+    function getProviderForMethod(method) {
+        if (method === 'google.com') return providerGoogle;
+        if (method === 'github.com') return providerGithub;
+        return null;
+    }
+
     function signInWith(provider) {
         return auth.signInWithPopup(provider).catch(function (error) {
+            if (error.code === 'auth/account-exists-with-different-credential') {
+                var pendingCred = error.credential;
+                var email = error.email;
+                if (pendingCred && email) {
+                    return auth.fetchSignInMethodsForEmail(email).then(function (methods) {
+                        var existingProvider = getProviderForMethod(methods[0]);
+                        if (!existingProvider) {
+                            throw error;
+                        }
+                        var status = document.getElementById('auth-status');
+                        if (status) {
+                            status.textContent = 'Этот email уже используется. Подтвердите вход через исходный провайдер для связывания аккаунтов...';
+                        }
+                        return auth.signInWithPopup(existingProvider).then(function (result) {
+                            return result.user.linkWithCredential(pendingCred);
+                        }).then(function () {
+                            var statusEl = document.getElementById('auth-status');
+                            if (statusEl) statusEl.textContent = 'Аккаунты связаны, вход выполнен';
+                        }).catch(function (linkError) {
+                            console.error('Ошибка связывания аккаунтов:', linkError);
+                            var statusEl = document.getElementById('auth-status');
+                            if (statusEl) statusEl.textContent = 'Не удалось связать аккаунты: ' + linkError.message;
+                            throw linkError;
+                        });
+                    });
+                }
+            }
             console.error('Ошибка входа:', error);
             var status = document.getElementById('auth-status');
             if (status) status.textContent = 'Не удалось войти: ' + error.message;
