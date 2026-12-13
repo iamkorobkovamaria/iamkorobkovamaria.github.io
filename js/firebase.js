@@ -5,7 +5,7 @@
 (function () {
     'use strict';
 
-    var PATH = 'students';
+    var PATH = 'students_masha';
     var db = null;
     var els = {};
 

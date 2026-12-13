@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firestore после авторизации</title>
+    <link rel="stylesheet" href="css/demo.css">
+</head>
+<body>
+    <div class="wrap">
+        <nav class="topbar">
+            <a href="index.html">← На главную</a>
+            <a href="auth.html">Профиль и вход</a>
+        </nav>
+
+        <h1>Firestore: студенты</h1>
+        <p class="subtitle">
+            Чтение и запись доступны только после входа через Google или GitHub.
+            Используется Cloud Firestore, коллекция <code>students_masha</code>.
+        </p>
+
+        <section class="card" id="sign-in-panel">
+            <h2>Войдите для доступа к базе</h2>
+            <div class="row">
+                <button type="button" id="login-google">Войти через Google</button>
+                <button type="button" id="login-github">Войти через GitHub</button>
+            </div>
+            <p class="status" id="auth-status" role="status" aria-live="polite">
+                Проверяем Firebase…
+            </p>
+        </section>
+
+        <section class="card" id="database-panel" hidden>
+            <div class="row" style="align-items: center; justify-content: space-between;">
+                <div>
+                    <h2>Данные после входа</h2>
+                    <p class="subtitle" id="signed-in-user"></p>
+                </div>
+                <button type="button" id="logout">Выйти</button>
+            </div>
+
+            <div class="row">
+                <div class="field">
+                    <label for="student-name">Имя</label>
+                    <input id="student-name" type="text" autocomplete="off">
+                </div>
+                <div class="field">
+                    <label for="student-specialty">Специальность</label>
+                    <input id="student-specialty" type="text" autocomplete="off">
+                </div>
+                <div class="field">
+                    <label for="student-year">Год выпуска</label>
+                    <input id="student-year" type="number" min="1900" max="2100">
+                </div>
+            </div>
+            <div class="row" style="margin-top: 1rem;">
+                <button type="button" id="add-student">Добавить в Firestore</button>
+                <button type="button" id="reload-students">Обновить список</button>
+            </div>
+            <p class="status" id="database-status" role="status" aria-live="polite"></p>
+            <ul class="students" id="student-list"></ul>
+            <p class="empty" id="empty-list" hidden>Записей пока нет.</p>
+        </section>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/11.0.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.0.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/firestore-data.js"></script>
+    <script src="js/firestore.js"></script>
+</body>
+</html>

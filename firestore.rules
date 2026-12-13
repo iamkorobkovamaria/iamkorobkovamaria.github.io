@@ -1,0 +1,64 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function validStudent(data) {
+      return data.keys().hasOnly([
+          'name',
+          'specialty',
+          'grad_year',
+          'ownerUid',
+          'createdAt'
+        ])
+        && data.keys().hasAll([
+          'name',
+          'specialty',
+          'grad_year',
+          'ownerUid',
+          'createdAt'
+        ])
+        && data.name is string
+        && data.name.size() > 0
+        && data.name.size() <= 100
+        && data.specialty is string
+        && data.specialty.size() > 0
+        && data.specialty.size() <= 100
+        && data.grad_year is int
+        && data.grad_year >= 1900
+        && data.grad_year <= 2100
+        && data.ownerUid == request.auth.uid
+        && data.createdAt is timestamp;
+    }
+
+    match /students/{studentId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && validStudent(request.resource.data);
+      allow update: if signedIn()
+        && resource.data.ownerUid == request.auth.uid
+        && validStudent(request.resource.data);
+      allow delete: if signedIn() && resource.data.ownerUid == request.auth.uid;
+    }
+
+    match /students_nastya/{studentId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && validStudent(request.resource.data);
+      allow update: if signedIn()
+        && resource.data.ownerUid == request.auth.uid
+        && validStudent(request.resource.data);
+      allow delete: if signedIn() && resource.data.ownerUid == request.auth.uid;
+    }
+
+    match /students_masha/{studentId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && validStudent(request.resource.data);
+      allow update: if signedIn()
+        && resource.data.ownerUid == request.auth.uid
+        && validStudent(request.resource.data);
+      allow delete: if signedIn() && resource.data.ownerUid == request.auth.uid;
+    }
+  }
+}
