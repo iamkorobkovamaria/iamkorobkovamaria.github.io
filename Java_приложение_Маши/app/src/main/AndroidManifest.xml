@@ -1,9 +1,22 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
     <application
         android:allowBackup="true"
         android:label="College App Maria"
         android:supportsRtl="true"
         android:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar">
+        <meta-data
+            android:name="io.sentry.dsn"
+            android:value="https://06b4a5547524469a939ba1dda7502ad0@app.glitchtip.com/30521" />
+        <meta-data
+            android:name="io.sentry.environment"
+            android:value="masha" />
+        <meta-data
+            android:name="io.sentry.traces.sample-rate"
+            android:value="0.01" />
+        <meta-data
+            android:name="io.sentry.auto-session-tracking.enable"
+            android:value="false" />
         <activity
             android:name=".MainActivity"
             android:exported="true">

@@ -1,5 +1,6 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'firebase_options.dart';
 import 'models/app_user.dart';
@@ -9,21 +10,37 @@ import 'services/student_repository.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  try {
-    await Firebase.initializeApp(
-      options: DefaultFirebaseOptions.currentPlatform,
-    );
-    runApp(
-      CollegeApp(
-        authService: FirebaseAuthService(),
-        studentRepository: FirestoreStudentRepository(),
-      ),
-    );
-  } catch (error, stackTrace) {
-    debugPrint('Firebase initialization failed: $error');
-    debugPrintStack(stackTrace: stackTrace);
-    runApp(FirebaseSetupApp(error: error.toString()));
-  }
+
+  await SentryFlutter.init(
+    (options) {
+      options.dsn = const String.fromEnvironment(
+        'SENTRY_DSN',
+        defaultValue:
+            'https://bced8a3800d04f7892c77eb5db8c0734@app.glitchtip.com/30520',
+      );
+      options.environment = 'masha';
+      options.tracesSampleRate = 0.01;
+      options.enableAutoSessionTracking = false;
+    },
+    appRunner: () async {
+      try {
+        await Firebase.initializeApp(
+          options: DefaultFirebaseOptions.currentPlatform,
+        );
+        runApp(
+          CollegeApp(
+            authService: FirebaseAuthService(),
+            studentRepository: FirestoreStudentRepository(),
+          ),
+        );
+      } catch (error, stackTrace) {
+        debugPrint('Firebase initialization failed: $error');
+        debugPrintStack(stackTrace: stackTrace);
+        await Sentry.captureException(error, stackTrace: stackTrace);
+        runApp(FirebaseSetupApp(error: error.toString()));
+      }
+    },
+  );
 }
 
 class CollegeApp extends StatelessWidget {
