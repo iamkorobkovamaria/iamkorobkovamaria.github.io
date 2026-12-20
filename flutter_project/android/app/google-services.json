@@ -1,0 +1,233 @@
+{
+  "project_info": {
+    "project_number": "193708445957",
+    "firebase_url": "https://college-7ceff-default-rtdb.europe-west1.firebasedatabase.app",
+    "project_id": "college-7ceff",
+    "storage_bucket": "college-7ceff.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:193708445957:android:bd3b0b8c19633cecb6276c",
+        "android_client_info": {
+          "package_name": "com.example.college_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "193708445957-jqp7c9o42e42qo9vqjfmgvk0pasguj52.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.college_app",
+            "certificate_hash": "7aace2815093aeeddca19a339ecab07ff0e10252"
+          }
+        },
+        {
+          "client_id": "193708445957-i4fa1gqj5l7884brus0p9f3gdk30d4n6.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCwrjfHisjF7iDU5HF9KoiYhxIw9jYWvhA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "193708445957-i4fa1gqj5l7884brus0p9f3gdk30d4n6.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:193708445957:android:4c5a5ddd24a6aee7b6276c",
+        "android_client_info": {
+          "package_name": "com.example.college_app_masha"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "193708445957-mdv03ne77ks1l20vhsgj25mbloq8q2t4.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.college_app_masha",
+            "certificate_hash": "7aace2815093aeeddca19a339ecab07ff0e10252"
+          }
+        },
+        {
+          "client_id": "193708445957-i4fa1gqj5l7884brus0p9f3gdk30d4n6.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCwrjfHisjF7iDU5HF9KoiYhxIw9jYWvhA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "193708445957-i4fa1gqj5l7884brus0p9f3gdk30d4n6.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:193708445957:android:5fc7ea98de652016b6276c",
+        "android_client_info": {
+          "package_name": "com.example.college_app_nastya"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "193708445957-v45jllo21og6qj74shqk3jo27sbp7q19.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.college_app_nastya",
+            "certificate_hash": "7aace2815093aeeddca19a339ecab07ff0e10252"
+          }
+        },
+        {
+          "client_id": "193708445957-i4fa1gqj5l7884brus0p9f3gdk30d4n6.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCwrjfHisjF7iDU5HF9KoiYhxIw9jYWvhA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "193708445957-i4fa1gqj5l7884brus0p9f3gdk30d4n6.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:193708445957:android:bb321d9d83d4461eb6276c",
+        "android_client_info": {
+          "package_name": "ru.maria.collegejava"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "193708445957-7knfl667712v7er1l1poe0omrge159es.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "ru.maria.collegejava",
+            "certificate_hash": "7aace2815093aeeddca19a339ecab07ff0e10252"
+          }
+        },
+        {
+          "client_id": "193708445957-i4fa1gqj5l7884brus0p9f3gdk30d4n6.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCwrjfHisjF7iDU5HF9KoiYhxIw9jYWvhA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "193708445957-i4fa1gqj5l7884brus0p9f3gdk30d4n6.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:193708445957:android:feda7ef9f97f0650b6276c",
+        "android_client_info": {
+          "package_name": "ru.mikhail.collegejava"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "193708445957-gncp7pitd50njsp1th4v2fecse6jk9f5.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "ru.mikhail.collegejava",
+            "certificate_hash": "7aace2815093aeeddca19a339ecab07ff0e10252"
+          }
+        },
+        {
+          "client_id": "193708445957-i4fa1gqj5l7884brus0p9f3gdk30d4n6.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCwrjfHisjF7iDU5HF9KoiYhxIw9jYWvhA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "193708445957-i4fa1gqj5l7884brus0p9f3gdk30d4n6.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:193708445957:android:b8a813ea5c1bc459b6276c",
+        "android_client_info": {
+          "package_name": "ru.nastya.collegejava"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "193708445957-b7oa00cpio3biroghntdqr51os9m666o.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "ru.nastya.collegejava",
+            "certificate_hash": "7aace2815093aeeddca19a339ecab07ff0e10252"
+          }
+        },
+        {
+          "client_id": "193708445957-i4fa1gqj5l7884brus0p9f3gdk30d4n6.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCwrjfHisjF7iDU5HF9KoiYhxIw9jYWvhA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "193708445957-i4fa1gqj5l7884brus0p9f3gdk30d4n6.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

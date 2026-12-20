@@ -142,21 +142,20 @@ https://iamkorobkovamaria.github.io/flutter/ через workflow
 
 ### Flutter Android
 
-Android-приложение собирается, но для полноценной работы Firebase Auth,
-Firestore и FCM на Android нужно завершить настройку:
+Android-приложение зарегистрировано в Firebase Console (проект `college-7ceff`,
+пакет `com.example.college_app_masha`):
 
-1. Зарегистрировать Android-приложение `com.example.college_app_masha` в Firebase
-   Console, проект `college-7ceff`.
-2. Скачать `google-services.json` и положить его в
-   `flutter_project/android/app/google-services.json`.
-3. Заменить `REPLACE_WITH_ANDROID_APP_ID` в
-   `flutter_project/lib/firebase_options.dart` на реальный Android `appId`.
-4. Добавить SHA-1 и SHA-256 ключей в настройки Android-приложения Firebase.
-5. Проверить вход Google/GitHub и работу Firestore на эмуляторе или телефоне.
+- `flutter_project/android/app/google-services.json` добавлен;
+- в `flutter_project/lib/firebase_options.dart` указан реальный Android `appId`
+  и Android API key;
+- в Firebase добавлен SHA-1 debug-ключа (`~/.android/debug.keystore`);
+- Gradle подключает `com.google.gms.google-services`, если найден
+  `google-services.json`.
 
-До выполнения этих шагов Android APK запускается, но Firebase Auth и Firestore
-на Android могут не работать. Flutter Web при этом использует корректную
-web-конфигурацию и доступен на сайте.
+Осталось при необходимости: добавить SHA-1/SHA-256 release-ключа (если нужна
+Google-авторизация в release APK) и проверить вход Google/GitHub, Firestore и FCM
+на эмуляторе или устройстве. Flutter Web использует web-конфигурацию и доступен
+на сайте.
 
 ### Проверки Flutter
 
@@ -177,9 +176,10 @@ APK из GitHub Releases: https://github.com/iamkorobkovamaria/iamkorobkovamaria
 - Результат показывается как `Нажатий: N` или `Текст (N)`.
 - Логика вынесена в `CounterModel`, покрыта unit-тестами `CounterModelTest`.
 - Идентификатор приложения — `ru.maria.collegejava`.
-- Кнопка «Получить FCM-токен» и `CollegeMessagingService` для push-уведомлений;
-  для полноценной работы нужен `google-services.json` и зарегистрированный
-  Android-пакет в Firebase.
+- Кнопка «Получить FCM-токен» и `CollegeMessagingService` для push-уведомлений.
+  Android-пакет `ru.maria.collegejava` зарегистрирован в Firebase, `app/google-services.json`
+  добавлен, `FirebasePushConfig` использует реальные `appId` и API key;
+  добавлен SHA-1 debug-ключа.
 
 Команды:
 
@@ -209,16 +209,17 @@ Workflow `java-android.yml` запускает тесты, собирает debu
 - `firestore.rules` — коллекция `push_tokens`: запись, чтение и удаление только
   владельцем токена; скрипты используют Admin SDK и обходят клиентские правила.
 
-### Настройка VAPID и правил
+### VAPID и правила Firestore
 
-1. Firebase Console → Project settings → Cloud Messaging → Web Push certificates
-   → Generate key pair.
-2. Скопировать публичный ключ в `js/push-config.js` (`vapidKey`).
-3. Для Flutter Web передать тот же ключ через
-   `--dart-define=FIREBASE_VAPID_KEY=...` или указать в
-   `flutter_project/lib/config/app_config.dart`.
-4. Опубликовать правила: `firebase deploy --only firestore:rules` или вставить
-   `firestore.rules` в Firebase Console → Firestore Database → Rules.
+Публичный VAPID-ключ уже указан в `js/push-config.js` и
+`AppConfig.firebaseVapidKey` (его можно переопределить через
+`--dart-define=FIREBASE_VAPID_KEY=...`). Правила `firestore.rules` с коллекцией
+`push_tokens` опубликованы в Firebase Console.
+
+Если нужно перевыпустить ключ или правила: Firebase Console → Project settings →
+Cloud Messaging → Web Push certificates → Generate key pair; затем
+`firebase deploy --only firestore:rules` или вставить `firestore.rules` в
+Firebase Console → Firestore Database → Rules.
 
 ### Проверка на сайте
 
@@ -261,9 +262,9 @@ Generate new private key. JSON-ключ не коммитится: он доба
 - Flutter: кнопка с колокольчиком в AppBar открывает `PushNotificationsPage`
   через `Navigator.push`; `FutureBuilder` запрашивает разрешение и FCM-токен.
 - Java: кнопка «Получить FCM-токен» в `MainActivity`; `CollegeMessagingService`
-  показывает входящие уведомления. Сейчас используется ручная инициализация
-  `FirebaseOptions`; для полноценной работы нужен зарегистрированный
-  Android-пакет и `google-services.json`.
+  показывает входящие уведомления. Используется ручная инициализация
+  `FirebaseOptions` с реальным `appId` и API key; `google-services.json` лежит в
+  `app/google-services.json`.
 
 ## 5. GitHub Actions
 
@@ -297,7 +298,10 @@ npm run test:web
 
 ## 7. Ограничения и безопасность
 
-- Android-версия Flutter требует завершения Firebase-настройки, описанной выше.
+- Android-версии Flutter и Java настроены в Firebase с debug SHA-1; для release-сборок
+  при необходимости добавьте SHA-1/SHA-256 release-ключа и проверьте работу на
+  устройстве. Для реальной отправки через Node.js/Python нужен JSON сервисного
+  аккаунта вне репозитория (переменная `FIREBASE_SERVICE_ACCOUNT`).
 - Страницы Supabase и Firebase Realtime Database используют открытые правила и
   предназначены только для учебной демонстрации с вымышленными данными.
 - Firestore использует авторизацию и правила из `firestore.rules`.
