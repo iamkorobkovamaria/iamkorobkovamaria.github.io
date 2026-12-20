@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Push-уведомления — Firebase Cloud Messaging</title>
+    <link rel="stylesheet" href="css/demo.css">
+    <style>
+        .token-box {
+            width: 100%;
+            min-height: 84px;
+            padding: 0.6rem 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.85rem;
+            line-height: 1.45;
+            color: var(--text);
+            background: var(--field-bg, #f5f6fa);
+            resize: vertical;
+        }
+
+        .code-block {
+            background: var(--field-bg, #f5f6fa);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.85rem;
+            overflow-x: auto;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.85rem;
+            line-height: 1.45;
+            margin: 0.75rem 0;
+        }
+
+        .hint-list li {
+            margin-bottom: 0.35rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <nav class="topbar">
+            <a href="index.html">← На главную</a>
+            <span>
+                <a href="auth.html">Профиль и вход</a> ·
+                <a href="firestore.html">Firestore</a>
+            </span>
+        </nav>
+
+        <h1>Push-уведомления (веб)</h1>
+        <p class="subtitle">
+            Firebase Cloud Messaging: разрешение браузера, service worker,
+            VAPID-ключ и FCM-токен устройства.
+        </p>
+
+        <div class="notice" id="push-config-notice" hidden></div>
+
+        <section class="card">
+            <h2>Подключение браузера</h2>
+            <p class="subtitle">
+                Нажмите кнопку и разрешите уведомления. После получения токена его
+                можно использовать для тестовой отправки из Firebase Console или
+                скриптов из папки <code>tools/</code>.
+            </p>
+            <div class="row">
+                <button type="button" id="enable-push">Включить push-уведомления</button>
+                <button type="button" id="copy-token" disabled>Скопировать токен</button>
+            </div>
+            <p class="status" id="push-status" role="status" aria-live="polite">
+                Проверяем поддержку…
+            </p>
+            <div class="field" style="margin-top: 1rem;">
+                <label for="push-token">FCM-токен устройства</label>
+                <textarea id="push-token" class="token-box" readonly rows="3"
+                    placeholder="Токен появится после разрешения уведомлений"></textarea>
+            </div>
+            <p class="status" id="push-auth-hint" role="status">
+                Войдите через auth.html, чтобы сохранить токен в Firestore для
+                рассылки скриптами. Без входа токен можно использовать для
+                тестового сообщения из Firebase Console.
+            </p>
+            <p class="status" id="last-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="card">
+            <h2>Как отправить тестовое сообщение</h2>
+            <ol class="hint-list" style="padding-left: 1.2rem;">
+                <li>
+                    Откройте Firebase Console → Engage → Messaging →
+                    <b>Send test message</b> (или создайте кампанию).
+                </li>
+                <li>
+                    Вставьте FCM-токен из поля выше, заполните заголовок и текст,
+                    отправьте сообщение.
+                </li>
+                <li>Для программной отправки используйте Node.js или Python:</li>
+            </ol>
+            <pre class="code-block">node tools/send_push.js --token "FCM_TOKEN" --title "Заголовок" --body "Текст"
+python3 tools/send_push.py --token "FCM_TOKEN" --title "Заголовок" --body "Текст"</pre>
+            <p class="subtitle" style="margin-bottom: 0;">
+                Чтобы отправить всем сохранённым токенам, используйте
+                <code>--all</code>. Для этого нужен сервисный аккаунт Firebase и
+                установленные зависимости из README.
+            </p>
+        </section>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/11.0.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.0.2/firebase-messaging-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.0.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/push-config.js"></script>
+    <script src="js/push.js"></script>
+    <script src="js/sentry.bundle.min.js"></script>
+    <script src="js/monitoring.js"></script>
+</body>
+</html>

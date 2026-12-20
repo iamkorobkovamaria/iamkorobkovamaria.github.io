@@ -1,6 +1,11 @@
 {
+  "name": "college-web-push",
   "private": true,
   "scripts": {
-    "test:web": "node --test tests/*.test.js"
+    "test:web": "node --test tests/*.test.js",
+    "push:send": "node tools/send_push.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.10.0"
   }
 }

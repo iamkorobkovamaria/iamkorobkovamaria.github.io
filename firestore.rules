@@ -34,6 +34,31 @@ service cloud.firestore {
         && data.createdAt is timestamp;
     }
 
+    function validPushToken(data) {
+      return data.keys().hasOnly([
+          'token',
+          'ownerUid',
+          'email',
+          'platform',
+          'updatedAt'
+        ])
+        && data.keys().hasAll([
+          'token',
+          'ownerUid',
+          'platform',
+          'updatedAt'
+        ])
+        && data.token is string
+        && data.token.size() > 0
+        && data.token.size() <= 1500
+        && data.ownerUid == request.auth.uid
+        && data.platform is string
+        && data.platform.size() > 0
+        && data.platform.size() <= 32
+        && data.updatedAt is timestamp
+        && (!('email' in data) || (data.email is string && data.email.size() <= 320));
+    }
+
     match /students/{studentId} {
       allow read: if signedIn();
       allow create: if signedIn() && validStudent(request.resource.data);
@@ -58,6 +83,14 @@ service cloud.firestore {
       allow update: if signedIn()
         && resource.data.ownerUid == request.auth.uid
         && validStudent(request.resource.data);
+      allow delete: if signedIn() && resource.data.ownerUid == request.auth.uid;
+    }
+
+    match /push_tokens/{tokenId} {
+      allow read: if signedIn() && resource.data.ownerUid == request.auth.uid;
+      allow create, update: if signedIn()
+        && tokenId == request.resource.data.token
+        && validPushToken(request.resource.data);
       allow delete: if signedIn() && resource.data.ownerUid == request.auth.uid;
     }
   }

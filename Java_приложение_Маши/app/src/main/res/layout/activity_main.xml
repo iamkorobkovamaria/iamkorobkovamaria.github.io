@@ -38,6 +38,22 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:textSize="20sp" />
+
+        <Button
+            android:id="@+id/push_button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Получить FCM-токен" />
+
+        <TextView
+            android:id="@+id/push_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Push-уведомления: не подключены"
+            android:textIsSelectable="true"
+            android:textSize="12sp" />
     </LinearLayout>
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton

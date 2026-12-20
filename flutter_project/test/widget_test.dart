@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -7,6 +8,7 @@ import 'package:college_app/main.dart';
 import 'package:college_app/models/app_user.dart';
 import 'package:college_app/models/student.dart';
 import 'package:college_app/services/auth_service.dart';
+import 'package:college_app/services/push_service.dart';
 import 'package:college_app/services/student_repository.dart';
 
 class FakeAuthService implements AuthService {
@@ -98,6 +100,19 @@ class FakeStudentRepository implements StudentRepository {
   Future<void> dispose() => _changes.close();
 }
 
+class FakePushTokenProvider implements PushTokenProvider {
+  @override
+  Stream<RemoteMessage> get onMessage => const Stream.empty();
+
+  @override
+  Future<PushTokenResult> requestToken() async {
+    return const PushTokenResult(
+      token: 'test-fcm-token',
+      permission: 'authorized',
+    );
+  }
+}
+
 void main() {
   late FakeAuthService authService;
   late FakeStudentRepository studentRepository;
@@ -112,11 +127,15 @@ void main() {
     await studentRepository.dispose();
   });
 
-  Future<void> pumpApp(WidgetTester tester) async {
+  Future<void> pumpApp(
+    WidgetTester tester, {
+    PushTokenProvider pushService = const FirebasePushService(),
+  }) async {
     await tester.pumpWidget(
       CollegeApp(
         authService: authService,
         studentRepository: studentRepository,
+        pushService: pushService,
       ),
     );
     await tester.pumpAndSettle();
@@ -215,5 +234,26 @@ void main() {
 
     expect(find.text('Войти через Google'), findsOneWidget);
     expect(find.text('Данные из Firestore'), findsNothing);
+  });
+
+  testWidgets('opens push notifications page and shows FCM token', (
+    tester,
+  ) async {
+    authService.emit(
+      const AppUser(
+        uid: 'user-1',
+        name: 'Михаил',
+        email: 'mikhail@example.test',
+      ),
+    );
+    await pumpApp(tester, pushService: FakePushTokenProvider());
+
+    await tester.tap(find.byTooltip('Push-уведомления'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Firebase Cloud Messaging'), findsOneWidget);
+    expect(find.text('FCM-токен устройства'), findsOneWidget);
+    expect(find.text('Разрешение: authorized'), findsOneWidget);
+    expect(find.byType(SelectableText), findsOneWidget);
   });
 }

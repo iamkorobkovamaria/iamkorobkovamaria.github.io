@@ -5,7 +5,9 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 import 'firebase_options.dart';
 import 'models/app_user.dart';
 import 'models/student.dart';
+import 'pages/push_notifications_page.dart';
 import 'services/auth_service.dart';
+import 'services/push_service.dart';
 import 'services/student_repository.dart';
 
 Future<void> main() async {
@@ -47,11 +49,13 @@ class CollegeApp extends StatelessWidget {
   const CollegeApp({
     required this.authService,
     required this.studentRepository,
+    this.pushService = const FirebasePushService(),
     super.key,
   });
 
   final AuthService authService;
   final StudentRepository studentRepository;
+  final PushTokenProvider pushService;
 
   @override
   Widget build(BuildContext context) {
@@ -65,6 +69,7 @@ class CollegeApp extends StatelessWidget {
       home: AuthGate(
         authService: authService,
         studentRepository: studentRepository,
+        pushService: pushService,
       ),
     );
   }
@@ -101,11 +106,13 @@ class AuthGate extends StatelessWidget {
   const AuthGate({
     required this.authService,
     required this.studentRepository,
+    required this.pushService,
     super.key,
   });
 
   final AuthService authService;
   final StudentRepository studentRepository;
+  final PushTokenProvider pushService;
 
   @override
   Widget build(BuildContext context) {
@@ -126,6 +133,7 @@ class AuthGate extends StatelessWidget {
           user: user,
           authService: authService,
           studentRepository: studentRepository,
+          pushService: pushService,
         );
       },
     );
@@ -224,12 +232,14 @@ class StudentsPage extends StatefulWidget {
     required this.user,
     required this.authService,
     required this.studentRepository,
+    required this.pushService,
     super.key,
   });
 
   final AppUser user;
   final AuthService authService;
   final StudentRepository studentRepository;
+  final PushTokenProvider pushService;
 
   @override
   State<StudentsPage> createState() => _StudentsPageState();
@@ -325,6 +335,17 @@ class _StudentsPageState extends State<StudentsPage> {
           Padding(
             padding: const EdgeInsets.only(right: 8),
             child: Center(child: Text(widget.user.name)),
+          ),
+          IconButton(
+            tooltip: 'Push-уведомления',
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => PushNotificationsPage(
+                  pushService: widget.pushService,
+                ),
+              ),
+            ),
+            icon: const Icon(Icons.notifications_outlined),
           ),
           IconButton(
             tooltip: 'Выйти',
